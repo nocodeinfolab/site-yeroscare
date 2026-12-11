@@ -1040,8 +1040,9 @@ footer{background:#120824;color:rgba(255,255,255,.5);padding:56px 5vw 36px}
   padding:14px 20px;border-radius:100px;
   margin-top:auto;transition:background .2s,transform .2s;
 }
-.plan-btn:hover{background:#e0d0fd;transf/* Coming-soon store buttons: no hover lift, since they aren't clickable */
-.btn-soon:hover{transform:none}
+.plan-btn:hover{background:#e0d0fd;transform:translateY(-1px)}
+.plan-btn svg{transition:transform .2s}
+.plan-btn:hover svg{transform:translateX(3px)}
 
 #patients .btn-soon,
 #patients .btn-soon:hover{
@@ -1097,4 +1098,45 @@ a.panel-strip {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+/* Clean up legacy rules from the old .plan design */
+.plan-comm{border-top:0;padding-top:0}
+.plan-name{margin-bottom:0}
+
+/* Plans section on mobile */
+@media (max-width:600px){
+  /* remove the double gap between two dark sections */
+  #plans.section{padding-top:0}
+  .plans-redesign{padding-top:0}
+
+  .plans-head{margin-bottom:26px}
+  .plans-eyebrow{font-size:.68rem;margin-bottom:12px}
+  .plans-title{font-size:1.85rem;margin-bottom:12px}
+  .plans-title br,.plans-sub br{display:none}
+  .plans-sub{font-size:.93rem;line-height:1.55}
+
+  .plans-grid{grid-template-columns:1fr;gap:14px}
+  .plan-card{border-radius:14px}
+
+  /* compact coloured header */
+  .plan-top{padding:14px 16px;gap:12px;align-items:center}
+  .plan-icon{flex:0 0 38px;height:38px;border-radius:10px;border-width:1.5px}
+  .plan-icon svg{width:20px;height:20px}
+  .plan-top-text{padding-top:0}
+  .plan-name{font-size:.92rem}
+  .plan-tagline{font-size:.8rem;margin-top:2px}
+
+  /* compact body */
+  .plan-body{padding:16px}
+  .plan-price{font-size:2rem}
+  .plan-price span{font-size:.9rem}
+  .plan-comm{font-size:.92rem;margin:8px 0 14px}
+  .plan-callout{padding:12px 14px;font-size:.82rem;margin-bottom:14px}
+  .plan-desc{font-size:.88rem;margin-bottom:14px;flex:none}
+  .plan-btn{padding:12px 18px;font-size:.9rem}
+}
+
+/* Stop the grid overflowing on very small phones */
+@media (max-width:360px){
+  .plans-grid{grid-template-columns:minmax(0,1fr)}
 }
