@@ -1140,3 +1140,38 @@ a.panel-strip {
 @media (max-width:360px){
   .plans-grid{grid-template-columns:minmax(0,1fr)}
 }
+/* Clearer card definition (all screen sizes) */
+.plan-card{
+  background:#2e1672;                      /* a step lighter than the section */
+  border:1px solid rgba(255,255,255,.35);  /* thin white border */
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04);
+}
+
+/* Swipeable row on mobile */
+@media (max-width:600px){
+  .plans-grid{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+
+    /* bleed to the screen edges so the next card peeks in */
+    margin:0 -5vw;
+    padding:4px 5vw 18px;
+    scroll-padding-inline:5vw;
+
+    scrollbar-width:none;
+  }
+  .plans-grid::-webkit-scrollbar{display:none}
+
+  .plan-card{
+    flex:0 0 80%;
+    max-width:320px;
+    scroll-snap-align:center;
+  }
+
+  /* keep the buttons level across cards of different content */
+  .plan-desc{flex:1}
+}
