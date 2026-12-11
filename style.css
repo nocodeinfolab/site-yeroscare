@@ -1175,3 +1175,9 @@ a.panel-strip {
   /* keep the buttons level across cards of different content */
   .plan-desc{flex:1}
 }
+.plans-dots{display:none}
+@media (max-width:600px){
+  .plans-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .plans-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .2s,width .2s}
+  .plans-dots i.on{width:20px;border-radius:4px;background:#d1bbfa}
+}
